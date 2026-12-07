@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.5rem;
+  --background: #eaeded;
+  --foreground: #0f1111;
+  --card: #ffffff;
+  --card-foreground: #0f1111;
+  --popover: #ffffff;
+  --popover-foreground: #0f1111;
+  --primary: #ffd814;
+  --primary-foreground: #0f1111;
+  --secondary: #f0f2f2;
+  --secondary-foreground: #0f1111;
+  --muted: #f7f8f8;
+  --muted-foreground: #565959;
+  --accent: #f3f3f3;
+  --accent-foreground: #0f1111;
+  --destructive: #cc0c39;
+  --border: #d5d9d9;
+  --input: #888c8c;
+  --ring: #007185;
+
+  /* Storefront palette */
+  --nav: #131921;
+  --nav-2: #232f3e;
+  --nav-3: #37475a;
+  --brand: #febd69;
+  --cta: #ffd814;
+  --cta-hover: #f7ca00;
+  --buy: #ffa41c;
+  --buy-hover: #fa8900;
+  --link: #007185;
+  --link-hover: #c7511f;
+  --deal: #cc0c39;
+  --star: #ffa41c;
+  --success: #007600;
+}
+
+@theme inline {
+  --font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-nav: var(--nav);
+  --color-nav-2: var(--nav-2);
+  --color-nav-3: var(--nav-3);
+  --color-brand: var(--brand);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-buy: var(--buy);
+  --color-buy-hover: var(--buy-hover);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-deal: var(--deal);
+  --color-star: var(--star);
+  --color-success: var(--success);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@utility link {
+  @apply text-link hover:text-link-hover hover:underline;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

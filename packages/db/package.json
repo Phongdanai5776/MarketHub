@@ -1,0 +1,32 @@
+{
+  "name": "@repo/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "bun --env-file=../../.env src/migrate.ts",
+    "push": "drizzle-kit push",
+    "studio": "drizzle-kit studio",
+    "seed": "bun --env-file=../../.env src/seed.ts",
+    "sync-sold": "bun --env-file=../../.env src/sync-sold.ts",
+    "backfill-ledger": "bun --env-file=../../.env src/backfill-ledger.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/config": "workspace:*",
+    "@repo/shared": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "postgres": "3.4.10"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "better-auth": "1.7.29",
+    "drizzle-kit": "0.31.11",
+    "typescript": "5.9.3"
+  }
+}

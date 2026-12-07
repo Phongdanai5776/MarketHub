@@ -1,0 +1,14 @@
+<section id="run" class="dark">
+<p class="eyebrow">เปิดใช้งาน</p>
+<h2>รันบนเครื่องได้ในไม่กี่คำสั่ง</h2>
+<p class="cmd">bun run infra:up · bun run db:migrate · bun run db:seed</p>
+<table class="links">
+<tr><th>เปิดดู</th><th>ลิงก์</th></tr>
+<tr><td class="k">หน้าร้าน</td><td>http://localhost:3000</td></tr>
+<tr><td class="k">Seller Center</td><td>http://localhost:3000/seller</td></tr>
+<tr><td class="k">หลังร้าน</td><td>http://localhost:3000/admin</td></tr>
+<tr><td class="k">API + เอกสาร API</td><td>http://localhost:4000</td></tr>
+<tr><td class="k">กล่องอีเมลทดสอบ</td><td>http://localhost:8025</td></tr>
+</table>
+<aside>คำสั่งแรกเปิด Postgres, Redis, RustFS และ Mailpit ใน Docker ต่อด้วยสร้างตารางและใส่ข้อมูลตัวอย่าง จากนั้นเปิด API, worker และเว็บ บัญชีแอดมินทดสอบอยู่ในไฟล์ packages/db/src/seed.ts</aside>
+</section>

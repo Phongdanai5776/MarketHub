@@ -1,0 +1,15 @@
+<section id="tc-h">
+<p class="eyebrow">TEST CASE · การเงิน หลังร้าน และภาษา (8/8)</p>
+<h2>TC-52 ถึง TC-58</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-52</td><td class="what">คืนเกินยอด</td><td>อนุมัติคืนด้วยยอดมากกว่าที่จ่าย</td><td class="exp">ถูกปฏิเสธ ไม่มีการคืนเงิน</td></tr>
+<tr><td class="id">TC-53</td><td class="what">ปฏิเสธคืนสินค้า</td><td>แอดมินปฏิเสธพร้อมเหตุผล</td><td class="exp">ลูกค้าเห็นสถานะและได้อีเมล</td></tr>
+<tr><td class="id">TC-54</td><td class="what">การเงินของร้าน</td><td>ผู้ขายเปิด /seller/finance</td><td class="exp">ยอดขาย − ค่าธรรมเนียม 10% = ยอดคงเหลือ</td></tr>
+<tr><td class="id">TC-55</td><td class="what">จ่ายเงินร้าน</td><td>/admin/finance จ่าย ฿100 แล้วลองจ่ายเกิน</td><td class="exp">ยอดคงเหลือลด ฿100 จ่ายเกินถูกปฏิเสธ</td></tr>
+<tr><td class="id">TC-56</td><td class="what">ระงับผู้ใช้</td><td>/admin/users ระงับพร้อมเหตุผล แล้วยกเลิก</td><td class="exp">หลุดจากระบบ ล็อกอินไม่ได้จนยกเลิก</td></tr>
+<tr><td class="id">TC-57</td><td class="what">บันทึกการทำงาน</td><td>หลัง TC-56 เปิด /admin/audit</td><td class="exp">เห็นผู้ทำ อีเมลเป้าหมาย และเหตุผล</td></tr>
+<tr><td class="id">TC-58</td><td class="what">สลับภาษา</td><td>กด EN เปลี่ยนหน้า แล้วกด TH</td><td class="exp">เป็นอังกฤษทุกหน้า กด TH กลับเป็นไทย</td></tr>
+</table>
+<aside>TC-55 ใช้ร้านที่มียอดคงเหลือมากกว่า 100 บาท เช่นร้านตัวอย่างหลังทดสอบซื้อแล้ว</aside>
+</section>

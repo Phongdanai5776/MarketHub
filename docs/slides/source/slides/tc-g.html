@@ -1,0 +1,16 @@
+<section id="tc-g">
+<p class="eyebrow">TEST CASE · คูปอง สต็อก และบัญชี (7/8)</p>
+<h2>TC-44 ถึง TC-51</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-44</td><td class="what">สร้างคูปอง</td><td>แอดมินสร้างโค้ดลด 10% ใน /admin/coupons</td><td class="exp">โค้ดขึ้นในรายการ</td></tr>
+<tr><td class="id">TC-45</td><td class="what">ใช้โค้ดส่วนลด</td><td>ใส่ WELCOME10 และโค้ดที่ไม่มีอยู่</td><td class="exp">ขึ้นบรรทัดส่วนลด โค้ดผิดขึ้นข้อผิดพลาด</td></tr>
+<tr><td class="id">TC-46</td><td class="what">ใช้โค้ดซ้ำ</td><td>ใช้โค้ดเดิมกับคำสั่งซื้อที่สอง</td><td class="exp">ถูกปฏิเสธ หนึ่งคนใช้ได้ครั้งเดียว</td></tr>
+<tr><td class="id">TC-47</td><td class="what">จองสต็อก</td><td>หยุด worker แล้วสั่งซื้อ ดูสต็อก</td><td class="exp">สต็อกย้ายไปยอดจอง ชำระแล้วจึงตัดจริง</td></tr>
+<tr><td class="id">TC-48</td><td class="what">ยืนยันอีเมล</td><td>สมัครใหม่ ลองสั่งซื้อ แล้วกดลิงก์ใน Mailpit</td><td class="exp">ก่อนยืนยันสั่งไม่ได้ หลังยืนยันสั่งได้</td></tr>
+<tr><td class="id">TC-49</td><td class="what">ลืมรหัสผ่าน</td><td>/forgot-password เปิดลิงก์ ตั้งรหัสใหม่</td><td class="exp">รหัสเก่าและลิงก์เดิมใช้ไม่ได้</td></tr>
+<tr><td class="id">TC-50</td><td class="what">เปลี่ยนรหัสผ่าน</td><td>/account/security ใส่รหัสเดิมและใหม่</td><td class="exp">ล็อกอินครั้งต่อไปใช้รหัสใหม่</td></tr>
+<tr><td class="id">TC-51</td><td class="what">อนุมัติคืนสินค้า</td><td>แอดมินใส่ยอดคืน เลือกคืนสต็อก แล้วอนุมัติ</td><td class="exp">ขึ้น “คืนเงินแล้ว” ได้อีเมล สต็อกเพิ่ม</td></tr>
+</table>
+<aside>บัญชีลูกค้าใหม่ต้องยืนยันอีเมลก่อน จึงจะทดสอบการสั่งซื้อในหมวดอื่นได้</aside>
+</section>

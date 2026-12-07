@@ -1,0 +1,75 @@
+name: brand2
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: shop
+    ports:
+      - "5434:5432" # 5434 on host to avoid clashing with a local PostgreSQL
+    volumes:
+      - pgdata:/var/lib/postgresql # PG18 images keep data under /var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d shop"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # BullMQ requires noeviction so queued jobs are never evicted
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  # Local S3-compatible stand-in for Cloudflare R2 (swap env vars to use real R2)
+  # (MinIO no longer publishes Docker images, so RustFS is used instead)
+  storage:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: devaccesskey
+      RUSTFS_SECRET_KEY: devsecretkey
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000" # S3 API
+      - "9001:9001" # web console
+    volumes:
+      - storagedata:/data
+
+  # Creates the bucket and makes it publicly readable (like an R2 public bucket)
+  storage-init:
+    image: amazon/aws-cli:latest
+    depends_on:
+      - storage
+    environment:
+      AWS_ACCESS_KEY_ID: devaccesskey
+      AWS_SECRET_ACCESS_KEY: devsecretkey
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        S3="aws --endpoint-url http://storage:9000 s3api"
+        until $$S3 list-buckets >/dev/null 2>&1; do sleep 1; done
+        $$S3 head-bucket --bucket shop-media 2>/dev/null || $$S3 create-bucket --bucket shop-media
+        $$S3 put-bucket-policy --bucket shop-media --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":["s3:GetObject"],"Resource":["arn:aws:s3:::shop-media/*"]}]}'
+        $$S3 put-bucket-cors --bucket shop-media --cors-configuration '{"CORSRules":[{"AllowedOrigins":["*"],"AllowedMethods":["GET","PUT"],"AllowedHeaders":["*"],"MaxAgeSeconds":3600}]}' || true
+        echo "bucket ready"
+
+  # Catches outgoing email from the worker: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  pgdata:
+  redisdata:
+  storagedata:

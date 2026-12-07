@@ -1,0 +1,15 @@
+<section id="tc-a">
+<p class="eyebrow">TEST CASE · บัญชีและหน้าร้าน (1/8)</p>
+<h2>TC-01 ถึง TC-07</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-01</td><td class="what">สมัครสมาชิก</td><td>/register กรอกอีเมลใหม่ รหัส 8 ตัวขึ้นไป</td><td class="exp">เข้าระบบเอง ได้อีเมลต้อนรับและอีเมลยืนยัน</td></tr>
+<tr><td class="id">TC-02</td><td class="what">อีเมลซ้ำ</td><td>สมัครด้วยอีเมลที่มีอยู่แล้ว</td><td class="exp">ขึ้นข้อผิดพลาด ไม่สร้างบัญชีใหม่</td></tr>
+<tr><td class="id">TC-03</td><td class="what">รหัสผ่านผิด</td><td>/signin ใส่รหัสผ่านผิด</td><td class="exp">ขึ้นข้อผิดพลาด ยังไม่เข้าระบบ</td></tr>
+<tr><td class="id">TC-04</td><td class="what">ออกจากระบบ</td><td>เมนูบัญชี → ออกจากระบบ</td><td class="exp">เปิด /cart แล้วถูกพาไปหน้าล็อกอิน</td></tr>
+<tr><td class="id">TC-05</td><td class="what">หน้าแรก</td><td>เปิด /</td><td class="exp">8 หมวด สินค้าขายดี 12 ชิ้น ไม่มีดีลหรือแบนเนอร์</td></tr>
+<tr><td class="id">TC-06</td><td class="what">ค้นหาภาษาไทย</td><td>ค้นคำว่า “หูฟัง”</td><td class="exp">เจออย่างน้อย 2 ชิ้นที่ชื่อมีคำนี้</td></tr>
+<tr><td class="id">TC-07</td><td class="what">กรองและเรียง</td><td>เลือกหมวด ช่วงราคา แบรนด์ เรียงราคาต่ำ → สูง</td><td class="exp">ทุกชิ้นตรงเงื่อนไข ราคาเรียงจากน้อยไปมาก</td></tr>
+</table>
+<aside>ทดสอบด้วยบัญชีลูกค้าใหม่ อีเมลทดสอบดูได้ที่ Mailpit localhost:8025</aside>
+</section>

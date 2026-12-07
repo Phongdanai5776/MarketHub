@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ecommerce", "runtimeExecutable": "powershell.exe", "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "start-project.ps1"], "port": 3000 }
+  ]
+}

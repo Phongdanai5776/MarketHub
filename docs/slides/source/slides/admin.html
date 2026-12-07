@@ -1,0 +1,15 @@
+<section id="admin">
+<p class="eyebrow">ฟังก์ชัน · แอดมิน (1/2)</p>
+<h2>หลังร้านจัดการสินค้าและคำสั่งซื้อ</h2>
+<table class="tc">
+<tr><th>ฟังก์ชัน</th><th>ทำอะไร</th><th>หน้า</th></tr>
+<tr><td class="what">ภาพรวมร้าน</td><td>ยอดขาย ขายแล้ว (ชิ้น) คำสั่งซื้อ ลูกค้า สินค้า สถานะคิวงาน</td><td>/admin</td></tr>
+<tr><td class="what">รายการสินค้า</td><td>ค้นหา ดูราคา สต็อก ขายแล้ว สถานะ ทีละ 25 รายการ</td><td>/admin/products</td></tr>
+<tr><td class="what">เพิ่ม / แก้ไข</td><td>ชื่อ แบรนด์ หมวด ราคา สต็อก จุดเด่น รายละเอียด</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">ซ่อน / ลบ</td><td>ซ่อนด้วยสถานะ draft หรือ archived · ลบถาวรจากหน้าแก้ไข</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">อัปโหลดรูป</td><td>อัปโหลดตรงไปที่เก็บรูป worker แปลงเป็น webp</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">คำสั่งซื้อ</td><td>ที่อยู่จัดส่ง การชำระ การคืนเงิน สถานะ และคำขอคืนสินค้า</td><td>/admin/orders</td></tr>
+<tr><td class="what">เลื่อนสถานะ</td><td>รอชำระ → ชำระแล้ว → จัดส่ง → ส่งสำเร็จ</td><td>/admin/orders</td></tr>
+</table>
+<aside>ยอดขายแล้วในหน้ารายการสินค้านับจากคำสั่งซื้อจริงที่ชำระแล้ว จึงตรงกับการ์ดขายแล้วในหน้าภาพรวม ลบสินค้าแล้วประวัติคำสั่งซื้อยังอยู่</aside>
+</section>

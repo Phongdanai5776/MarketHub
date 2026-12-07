@@ -1,0 +1,62 @@
+<section id="arch">
+<p class="eyebrow">โครงสร้างระบบ</p>
+<h2>หน้าเว็บคุยกับ API งานที่ใช้เวลาส่งเข้าคิวให้ worker</h2>
+<div class="arch rise d1">
+<svg width="1170" height="591" viewBox="0 0 760 384" aria-label="แผนภาพ: เบราว์เซอร์ไปที่ Web แล้วไป API ซึ่งอ่านเขียน PostgreSQL และส่งงานเข้า Redis ให้ Worker ทำต่อ Worker อัปเดตฐานข้อมูล ย่อรูปลง RustFS และส่งอีเมลไป Mailpit ส่วนเบราว์เซอร์อัปโหลดรูปตรงไป RustFS" font-family="Inter, 'Noto Sans Thai', sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A3"/></marker></defs>
+<g fill="none" stroke="#8A93A3" stroke-width="1.25">
+<path d="M170 64H210" marker-end="url(#ar)"/>
+<path d="M360 64H400" marker-end="url(#ar)"/>
+<path d="M95 92V176" marker-end="url(#ar)"/>
+<path d="M440 92V134H285V176" marker-end="url(#ar)"/>
+<path d="M490 92V176" marker-end="url(#ar)"/>
+<path d="M550 204H590" marker-end="url(#ar)"/>
+<path d="M620 232V264H285V232" marker-end="url(#ar)"/>
+<path d="M640 232V288H95V232" marker-end="url(#ar)"/>
+<path d="M700 232V316" marker-end="url(#ar)"/>
+</g>
+<g stroke="#B7BEC9" stroke-width="1.25" fill="#FFFFFE">
+<rect x="20" y="36" width="150" height="56" rx="8"/>
+<rect x="210" y="36" width="150" height="56" rx="8"/>
+<rect x="20" y="176" width="150" height="56" rx="8"/>
+<rect x="210" y="176" width="150" height="56" rx="8"/>
+<rect x="400" y="176" width="150" height="56" rx="8"/>
+<rect x="590" y="176" width="150" height="56" rx="8"/>
+<rect x="590" y="316" width="150" height="56" rx="8"/>
+</g>
+<rect x="400" y="36" width="150" height="56" rx="8" fill="#E5EFFA" stroke="#0066CC" stroke-width="2"/>
+<g text-anchor="middle" font-size="16" font-weight="600" fill="#1D1D1F">
+<text x="95" y="60">เบราว์เซอร์</text>
+<text x="285" y="60">Web (Next.js)</text>
+<text x="475" y="60">API (Elysia)</text>
+<text x="95" y="200">RustFS</text>
+<text x="285" y="200">PostgreSQL 18</text>
+<text x="475" y="200">Redis 8</text>
+<text x="665" y="200">Worker</text>
+<text x="665" y="340">Mailpit</text>
+</g>
+<g text-anchor="middle" font-size="13" fill="#4A4F5A">
+<text x="95" y="80">ผู้ซื้อ และแอดมิน</text>
+<text x="285" y="80">พอร์ต 3000</text>
+<text x="475" y="80">พอร์ต 4000</text>
+<text x="95" y="220">ที่เก็บรูป (S3)</text>
+<text x="285" y="220">ข้อมูลหลัก</text>
+<text x="475" y="220">แคช + คิว BullMQ</text>
+<text x="665" y="220">5 คิวงานเบื้องหลัง</text>
+<text x="665" y="360">อีเมลทดสอบ :8025</text>
+</g>
+<g font-size="13" fill="#4A4F5A">
+<text x="190" y="26" text-anchor="middle">เปิดเว็บ</text>
+<text x="380" y="26" text-anchor="middle">ส่งต่อ /api</text>
+<text x="103" y="140">อัปโหลดรูปตรง</text>
+<text x="362" y="126" text-anchor="middle">อ่าน / เขียน</text>
+<text x="498" y="150">แคช + ส่งงาน</text>
+<text x="570" y="170" text-anchor="middle">รับงาน</text>
+<text x="452" y="257" text-anchor="middle">อัปเดตคำสั่งซื้อ ยอดขาย คะแนน</text>
+<text x="360" y="306" text-anchor="middle">ย่อรูปเป็น webp</text>
+<text x="706" y="280">อีเมล</text>
+</g>
+</svg>
+</div>
+<aside>ผู้ใช้เปิดหน้าเว็บ Next.js ซึ่งส่งต่อคำขอ /api ไปที่ Elysia API ตัว API อ่านเขียน PostgreSQL และส่งงานที่ใช้เวลาเข้าคิวใน Redis เช่น ยืนยันการชำระเงิน worker รับงานจากคิว อัปเดตคำสั่งซื้อและยอดขาย ย่อรูปลงที่เก็บรูป และส่งอีเมล ส่วนการอัปโหลดรูป เบราว์เซอร์ส่งตรงไปที่เก็บรูปด้วยลิงก์ที่ API ออกให้</aside>
+</section>

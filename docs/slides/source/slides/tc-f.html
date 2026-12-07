@@ -1,0 +1,16 @@
+<section id="tc-f">
+<p class="eyebrow">TEST CASE · ผู้ขายและตัวเลือกสินค้า (6/8)</p>
+<h2>TC-36 ถึง TC-43</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-36</td><td class="what">สมัครเปิดร้าน</td><td>ลูกค้าเปิด /seller กรอกชื่อร้านแล้วส่ง</td><td class="exp">สถานะรออนุมัติ ยังจัดการสินค้าไม่ได้</td></tr>
+<tr><td class="id">TC-37</td><td class="what">อนุมัติร้าน</td><td>แอดมินกดอนุมัติใน /admin/stores</td><td class="exp">เข้า Seller Center ได้ หน้าร้านเปิดได้</td></tr>
+<tr><td class="id">TC-38</td><td class="what">เพิ่มสินค้าของร้าน</td><td>/seller/products/new กรอกครบแล้วสร้าง</td><td class="exp">ขึ้นหน้าร้านพร้อมชื่อร้าน</td></tr>
+<tr><td class="id">TC-39</td><td class="what">แยกคำสั่งซื้อ</td><td>สั่งสินค้า 2 ร้านในคำสั่งซื้อเดียว</td><td class="exp">แต่ละร้านเห็นเฉพาะของตัวเอง</td></tr>
+<tr><td class="id">TC-40</td><td class="what">จัดส่งพร้อมเลขพัสดุ</td><td>ใส่เลขพัสดุใน /seller/orders แล้วจัดส่ง</td><td class="exp">ลูกค้าเห็นเลขพัสดุ</td></tr>
+<tr><td class="id">TC-41</td><td class="what">ระงับร้าน</td><td>แอดมินระงับร้านใน /admin/stores</td><td class="exp">สินค้าหายจากหน้าร้าน เข้า Seller Center ไม่ได้</td></tr>
+<tr><td class="id">TC-42</td><td class="what">เพิ่มตัวเลือก</td><td>เพิ่มสี / ไซซ์ พร้อม SKU แล้วลอง SKU ซ้ำ</td><td class="exp">ราคาและสต็อกตามตัวเลือก SKU ซ้ำถูกปฏิเสธ</td></tr>
+<tr><td class="id">TC-43</td><td class="what">เลือกตัวเลือก</td><td>เสื้อยืดตัวอย่าง เลือกดำ ไซซ์ M แล้วใส่ตะกร้า</td><td class="exp">เห็น SKU ตะกร้าแสดง “ดำ · M”</td></tr>
+</table>
+<aside>หมวดผู้ขายใช้ลูกค้าที่สมัครเปิดร้านเอง หรือร้านตัวอย่างจาก scripts/demo-seller.ts</aside>
+</section>

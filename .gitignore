@@ -1,0 +1,17 @@
+node_modules
+.tools/
+.next
+dist
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+tests/browser/report
+tests/browser/results
+~$*
+
+# Separate repo: github.com/Phongdanai5776/fastwork
+selling-clone/

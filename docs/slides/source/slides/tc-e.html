@@ -1,0 +1,16 @@
+<section id="tc-e">
+<p class="eyebrow">TEST CASE · หลังร้าน ระบบ และคืนสินค้า (5/8)</p>
+<h2>TC-28 ถึง TC-35</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-28</td><td class="what">แก้ไขสินค้า</td><td>เปลี่ยนราคาแล้วกดบันทึก</td><td class="exp">ราคาใหม่ขึ้นทั้งหลังร้านและหน้าร้าน</td></tr>
+<tr><td class="id">TC-29</td><td class="what">ซ่อนสินค้า</td><td>ตั้งสถานะเป็น draft แล้วบันทึก</td><td class="exp">ไม่ขึ้นในหน้าร้านและผลค้นหา</td></tr>
+<tr><td class="id">TC-30</td><td class="what">ลบสินค้า</td><td>หน้าแก้ไข กดลบสินค้า แล้วตกลง</td><td class="exp">กลับหน้ารายการ จำนวนลด 1</td></tr>
+<tr><td class="id">TC-31</td><td class="what">ดูคำสั่งซื้อ</td><td>เปิด /admin/orders</td><td class="exp">เห็นที่อยู่จัดส่งและวิธีชำระเงิน</td></tr>
+<tr><td class="id">TC-32</td><td class="what">เลื่อนสถานะ</td><td>กดเลื่อนในคำสั่งซื้อที่ชำระแล้ว</td><td class="exp">เป็นจัดส่ง ลูกค้าได้อีเมลแจ้ง</td></tr>
+<tr><td class="id">TC-33</td><td class="what">ยกเลิกค้างจ่าย</td><td>ปล่อยคำสั่งซื้อรอชำระเกิน 15 นาที</td><td class="exp">ถูกยกเลิกเอง คืนสต็อกและคูปอง</td></tr>
+<tr><td class="id">TC-34</td><td class="what">เว็บส่งต่อ API</td><td>เปิด localhost:3000/api/health</td><td class="exp">API ตอบกลับสถานะ 200</td></tr>
+<tr><td class="id">TC-35</td><td class="what">คืนสินค้า</td><td>คำสั่งซื้อที่ส่งสำเร็จ กดคืนสินค้า ใส่เหตุผล</td><td class="exp">ขึ้นคำขอคืนสินค้า หลังร้านเห็น “ขอคืนสินค้า”</td></tr>
+</table>
+<aside>TC-33 ต้องหยุด worker ตอนสั่งซื้อ เพื่อให้คำสั่งซื้อค้างอยู่ที่รอชำระ แล้วเปิด worker ใหม่หลังผ่านไป 15 นาที</aside>
+</section>

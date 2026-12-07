@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>brand2.store — สรุปโปรเจค ฟังก์ชัน และ Test Case</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300..700&display=swap">
+<style>:root {
+  --ink: #1D1D1F;
+  --body: #4A4F5A;
+  --paper: #FBFBFA;
+  --mist: #F0F0F3;
+  --navy: #131922;
+  --navy-2: #1C2330;
+  --fog: #B7BEC9;
+  --blue: #0066CC;
+  --blue-dark: #4DA3FF;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', 'Noto Sans Thai', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: var(--navy); color: #F5F5F7; }
+section.blue { background: var(--blue); color: #FBFBFA; }
+
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--blue); letter-spacing: 0.06em; margin: 0 0 20px; }
+.dark .eyebrow { color: var(--blue-dark); }
+
+h1 { font-size: 104px; font-weight: 700; line-height: 1.22; letter-spacing: -0.025em; margin: 0; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 56px; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.35; margin: 0 0 12px; }
+p { font-size: 28px; line-height: 1.55; margin: 0; color: var(--body); }
+.dark p { color: var(--fog); }
+.blue p { color: #E6F0FA; }
+.hand { font-family: 'Mali', cursive; font-weight: 500; }
+.small { font-size: 24px; }
+
+/* Cover */
+.cover-top { display: flex; align-items: center; gap: 20px; }
+.wordmark { font-size: 40px; font-weight: 600; letter-spacing: -0.035em; color: #F5F5F7; }
+.cover-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cover .lede { font-size: 32px; margin-top: 40px; max-width: 1300px; }
+
+/* Card rows */
+.cards { display: grid; gap: 32px; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: #FFFFFE; border: 2px solid #E4E4E9; border-radius: 28px; padding: 40px; }
+.dark .card { background: var(--navy-2); border-color: #2C3442; }
+.card .num { font-size: 44px; font-weight: 700; color: var(--blue); margin: 0 0 16px; }
+.card .tag { font-size: 24px; color: var(--blue); font-weight: 600; margin-top: 20px; }
+.note { margin-top: 40px; font-size: 24px; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; }
+th { font-size: 24px; text-align: left; color: var(--body); font-weight: 600; padding: 0 24px 18px 0; border-bottom: 2px solid #D2D2D7; }
+td { font-size: 28px; padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E4E9; vertical-align: top; line-height: 1.4; }
+td.k { font-weight: 600; width: 300px; }
+td.blueText { color: var(--blue); font-weight: 600; }
+
+/* Screenshot slides */
+.shot { display: flex; gap: 72px; align-items: center; flex: 1; }
+.shot img { width: 1000px; height: 596px; object-fit: contain; border-radius: 24px; background: #E9E9EE; box-shadow: 0 30px 80px rgba(19, 25, 34, 0.18); }
+.dark .shot img { background: #0C1017; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+.points { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.point h3 { font-size: 32px; margin-bottom: 6px; }
+.point p { font-size: 26px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.pair img { width: 740px; height: 441px; object-fit: contain; border-radius: 24px; background: #E9E9EE; box-shadow: 0 24px 60px rgba(19, 25, 34, 0.16); margin-bottom: 32px; }
+.pair h3 { font-size: 32px; }
+.pair p { font-size: 26px; }
+
+/* Look slide */
+.look { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; flex: 1; }
+.sample { background: #FFFFFE; border: 2px solid #E4E4E9; border-radius: 28px; padding: 56px; display: flex; flex-direction: column; justify-content: center; }
+.sample .big { font-size: 72px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+.sample .big .hand { color: var(--ink); }
+.mono { font-family: 'Courier New', monospace; font-size: 24px; color: var(--ink); line-height: 1.6; background: var(--mist); border-radius: 16px; padding: 24px 28px; margin-top: 32px; }
+.logo-box { background: var(--navy); border-radius: 28px; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.logo-box p { color: var(--fog); font-size: 26px; }
+.logo-row { display: flex; align-items: center; gap: 24px; }
+.logo-row .wordmark { font-size: 72px; }
+
+/* Statement */
+.statement { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.statement h2 { font-size: 104px; margin-bottom: 48px; }
+.statement p { font-size: 32px; max-width: 1400px; }
+
+/* Demo */
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; flex: 1; }
+.term { background: var(--navy); border-radius: 28px; padding: 48px 56px; font-family: 'Courier New', monospace; font-size: 32px; line-height: 1.8; color: #F5F5F7; }
+.term .c { color: #7F8A9A; }
+.status { display: flex; flex-direction: column; gap: 24px; }
+.status-row { display: flex; align-items: center; gap: 20px; font-size: 28px; }
+.status-row x-icon { width: 40px; height: 40px; color: #1E8E3E; }
+
+/* Motion: arrive staged */
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.3s; }
+.d4 { animation-delay: 0.4s; }
+.compact .card { padding: 32px; }
+.compact .num { margin-bottom: 8px; }
+.dark .wordmark, .logo-row .wordmark { color: #F5F5F7; }
+.term .term-line { color: #F5F5F7; font-family: 'Courier New', monospace; font-size: 32px; line-height: 1.8; }
+.status p { font-size: 28px; }
+.tight td { font-size: 24px; padding: 14px 20px 14px 0; }
+.bignum { font-size: 200px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--blue); margin: 0; }
+.tests { display: grid; grid-template-columns: 520px 1fr; gap: 72px; align-items: center; flex: 1; }
+.tests .card h3 { font-size: 30px; }
+.tests .card p { font-size: 24px; }
+.tests .cards { grid-template-columns: 1fr 1fr; gap: 24px; }
+.tests .card { padding: 28px 32px; }
+.feat ul { margin: 12px 0 0; padding-left: 32px; }
+.feat li { font-size: 26px; line-height: 1.5; color: var(--body); margin-bottom: 4px; }
+.feat h3 { font-size: 40px; color: var(--blue); }
+
+/* Summary deck additions */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 16px; }
+.stats .card p.big { font-size: 96px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--blue); margin: 0 0 8px; }
+.stats .card p.label { font-size: 26px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; margin-top: 56px; }
+.facts p { font-size: 26px; }
+.facts b { color: var(--ink); }
+.tc th { font-size: 24px; }
+.tc td { font-size: 24px; padding: 14px 24px 14px 0; line-height: 1.4; }
+.tc td.id { width: 120px; color: var(--blue); font-weight: 600; white-space: nowrap; }
+.tc td.what { width: 300px; font-weight: 600; }
+.tc td.exp { width: 620px; }
+.arch { flex: 1; display: flex; align-items: center; justify-content: center; }
+.queues td.k { width: 260px; font-family: 'Courier New', monospace; color: var(--blue); }
+.cmd { font-family: 'Courier New', monospace; font-size: 32px; color: #F5F5F7; background: var(--navy-2); border-radius: 20px; padding: 28px 36px; margin: 0 0 40px; }
+.links td { font-size: 28px; }
+.links td.k { width: 420px; }
+.dark th { color: var(--fog); border-bottom-color: #2C3442; }
+.dark td { border-bottom-color: #2C3442; }
+</style>
+<style>
+/* Standalone view: every 1920x1080 slide scaled to the window width, one under another; speaker notes hidden */
+html,body{margin:0;background:#2b2b2e}
+.deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.frame{width:min(96vw,1600px);aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 6px 30px #0006}
+.frame>section{width:1920px;height:1080px;box-sizing:border-box;position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden}
+section aside{display:none}
+</style></head><body><div class="deck">
+<div class="frame"><section id="cover" class="dark cover" data-transition="fade">
+<div class="cover-top">
+<svg width="64" height="64" viewBox="0 0 26 26" aria-label="โลโก้ brand2"><rect x="1" y="1" width="24" height="24" rx="7.5" fill="#F5F5F7"/><rect x="7" y="7.5" width="12" height="4.2" rx="2.1" fill="#131922"/><rect x="7" y="14.3" width="7.5" height="4.2" rx="2.1" fill="#131922" opacity="0.85"/></svg>
+<p class="wordmark">brand2.store</p>
+</div>
+<div class="cover-body">
+<p class="eyebrow rise">สรุปโปรเจค</p>
+<h1 class="rise d1">เครื่องมือ ฟังก์ชัน<br>และ Test Case</h1>
+<p class="lede rise d2">ตลาดออนไลน์ภาษาไทยหลายร้านค้า: ผู้ซื้อค้นหาและสั่งซื้อ ผู้ขายเปิดร้านผ่าน Seller Center แอดมินดูแลร้าน ผู้ใช้ และการเงิน งานที่ใช้เวลาให้ worker ทำเบื้องหลัง · ครบ 4 เฟส</p>
+</div>
+<p class="small">อัปเดต 4 ธันวาคม 2569</p>
+<aside>สไลด์ชุดนี้สรุปโปรเจค brand2.store หลังทำครบ 4 เฟส: ใช้เครื่องมืออะไร ทำอะไรได้บ้าง และทดสอบอย่างไร</aside>
+</section>
+</div><div class="frame"><section id="overview">
+<p class="eyebrow">ภาพรวม</p>
+<h2>ครบ 4 เฟส รันบนเครื่องได้ ทดสอบผ่านครบ</h2>
+<div class="stats">
+<div class="card rise"><p class="big">8</p><p class="label">หมวดสินค้า</p></div>
+<div class="card rise d1"><p class="big">67</p><p class="label">สินค้า</p></div>
+<div class="card rise d2"><p class="big">6/6</p><p class="label">เทสต์ในเบราว์เซอร์ผ่าน</p></div>
+<div class="card rise d3"><p class="big">99/99</p><p class="label">เทสต์ API ผ่าน</p></div>
+</div>
+<div class="facts">
+<p><b>การชำระเงิน:</b> Demo ไม่ตัดเงินจริง แต่มีบันทึกการชำระ การคืนเงิน และบัญชีรายรับรายจ่ายครบ</p>
+<p><b>ที่เก็บรูป:</b> ใช้ RustFS บนเครื่องแทน Cloudflare R2 ไปก่อน</p>
+<p><b>ภาษา:</b> หน้าร้านสลับไทย / อังกฤษได้ ส่วนหลังร้านและอีเมลเป็นภาษาไทย</p>
+<p><b>เปิดใช้:</b> หน้าร้าน localhost:3000 · ผู้ขาย /seller · หลังร้าน /admin</p>
+</div>
+<aside>ข้อมูลตัวอย่างมีสินค้า 67 ชิ้นใน 8 หมวด รีวิว 231 รายการ ชุดทดสอบ API ผ่านครบ 99 ข้อ และทดสอบในเบราว์เซอร์ผ่าน 6 ข้อ ตัดดีลวันนี้ ราคาขีดฆ่า ส่งด่วน และแบนเนอร์ออกเพื่อให้เรียบง่าย</aside>
+</section>
+</div><div class="frame"><section id="phases">
+<p class="eyebrow">สิ่งที่ทำไปแล้ว</p>
+<h2>4 เฟส จากร้านเดียวเป็นตลาดหลายร้าน</h2>
+<div class="cards cols-4">
+<div class="card rise"><p class="num">1</p><h3>Seller Center</h3><p>สมัครเปิดร้าน แอดมินอนุมัติ ผู้ขายจัดการสินค้า แยกคำสั่งซื้อตามร้าน เลขพัสดุ</p></div>
+<div class="card rise d1"><p class="num">2</p><h3>ตัวเลือกและคูปอง</h3><p>สี / ไซซ์ / SKU โค้ดส่วนลด จองสต็อก 15 นาที กันสั่งซ้ำด้วย idempotency key</p></div>
+<div class="card rise d2"><p class="num">3</p><h3>บัญชีและการเงิน</h3><p>ยืนยันอีเมล รีเซ็ตรหัส บันทึกการชำระ คืนเงิน คืนสินค้า บัญชีรายรับ จ่ายเงินร้าน</p></div>
+<div class="card rise d3"><p class="num">4</p><h3>หลังร้านและภาษา</h3><p>จัดการผู้ใช้ ระงับบัญชี บันทึกการทำงาน สลับ TH / EN ทดสอบด้วย Playwright</p></div>
+</div>
+<aside>ก่อนเฟส 1 เว็บเป็นร้านเดียวที่แอดมินขายเอง สี่เฟสถัดมาเปลี่ยนเป็นตลาดที่มีหลายร้าน มีระบบเงินที่ตรวจสอบได้ และหลังร้านที่ดูแลผู้ใช้ได้</aside>
+</section>
+</div><div class="frame"><section id="tools">
+<p class="eyebrow">เครื่องมือที่ใช้</p>
+<h2>TypeScript ทั้งโปรเจค รันด้วย Bun</h2>
+<table class="tc tight">
+<tr><th>ชั้น</th><th>เครื่องมือ</th><th>ใช้ทำอะไร</th></tr>
+<tr><td class="what">ภาษาและตัวรัน</td><td>Bun 1.4 · TypeScript 5.9</td><td>รันทุกส่วน จัดการแพ็กเกจ ต่อที่เก็บรูปแบบ S3</td></tr>
+<tr><td class="what">หน้าเว็บ</td><td>Next.js 16 · React 19 · Tailwind 4</td><td>หน้าร้านและหลังร้าน</td></tr>
+<tr><td class="what">API</td><td>Elysia 1.4 + OpenAPI</td><td>สินค้า ค้นหา ตะกร้า คำสั่งซื้อ รีวิว อัปโหลด</td></tr>
+<tr><td class="what">ล็อกอิน</td><td>Better Auth 1.7</td><td>สมัคร ยืนยันอีเมล รีเซ็ตรหัส สิทธิ์ ระงับบัญชี</td></tr>
+<tr><td class="what">ฐานข้อมูล</td><td>PostgreSQL 18 · Drizzle ORM 0.45</td><td>ข้อมูลหลักและ migration</td></tr>
+<tr><td class="what">คิวงาน</td><td>Redis 8 · BullMQ 5.81</td><td>แคชหน้าแรก และคิวงานเบื้องหลัง 5 คิว</td></tr>
+<tr><td class="what">รูปและอีเมล</td><td>sharp · RustFS · Nodemailer · Mailpit</td><td>แปลงรูปเป็น webp เก็บรูป ส่งอีเมลทดสอบ</td></tr>
+<tr><td class="what">รันบริการ</td><td>Docker Compose</td><td>เปิด Postgres, Redis, RustFS, Mailpit ด้วยคำสั่งเดียว</td></tr>
+<tr><td class="what">ทดสอบ</td><td>Playwright 1.65</td><td>กดหน้าเว็บจริงใน Chromium</td></tr>
+</table>
+<aside>โค้ดของเราเป็น TypeScript ทั้งหมดใน workspace เดียวของ Bun ส่วนบริการพื้นฐานสี่ตัวรันใน Docker</aside>
+</section>
+</div><div class="frame"><section id="arch">
+<p class="eyebrow">โครงสร้างระบบ</p>
+<h2>หน้าเว็บคุยกับ API งานที่ใช้เวลาส่งเข้าคิวให้ worker</h2>
+<div class="arch rise d1">
+<svg width="1170" height="591" viewBox="0 0 760 384" aria-label="แผนภาพ: เบราว์เซอร์ไปที่ Web แล้วไป API ซึ่งอ่านเขียน PostgreSQL และส่งงานเข้า Redis ให้ Worker ทำต่อ Worker อัปเดตฐานข้อมูล ย่อรูปลง RustFS และส่งอีเมลไป Mailpit ส่วนเบราว์เซอร์อัปโหลดรูปตรงไป RustFS" font-family="Inter, 'Noto Sans Thai', sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A3"/></marker></defs>
+<g fill="none" stroke="#8A93A3" stroke-width="1.25">
+<path d="M170 64H210" marker-end="url(#ar)"/>
+<path d="M360 64H400" marker-end="url(#ar)"/>
+<path d="M95 92V176" marker-end="url(#ar)"/>
+<path d="M440 92V134H285V176" marker-end="url(#ar)"/>
+<path d="M490 92V176" marker-end="url(#ar)"/>
+<path d="M550 204H590" marker-end="url(#ar)"/>
+<path d="M620 232V264H285V232" marker-end="url(#ar)"/>
+<path d="M640 232V288H95V232" marker-end="url(#ar)"/>
+<path d="M700 232V316" marker-end="url(#ar)"/>
+</g>
+<g stroke="#B7BEC9" stroke-width="1.25" fill="#FFFFFE">
+<rect x="20" y="36" width="150" height="56" rx="8"/>
+<rect x="210" y="36" width="150" height="56" rx="8"/>
+<rect x="20" y="176" width="150" height="56" rx="8"/>
+<rect x="210" y="176" width="150" height="56" rx="8"/>
+<rect x="400" y="176" width="150" height="56" rx="8"/>
+<rect x="590" y="176" width="150" height="56" rx="8"/>
+<rect x="590" y="316" width="150" height="56" rx="8"/>
+</g>
+<rect x="400" y="36" width="150" height="56" rx="8" fill="#E5EFFA" stroke="#0066CC" stroke-width="2"/>
+<g text-anchor="middle" font-size="16" font-weight="600" fill="#1D1D1F">
+<text x="95" y="60">เบราว์เซอร์</text>
+<text x="285" y="60">Web (Next.js)</text>
+<text x="475" y="60">API (Elysia)</text>
+<text x="95" y="200">RustFS</text>
+<text x="285" y="200">PostgreSQL 18</text>
+<text x="475" y="200">Redis 8</text>
+<text x="665" y="200">Worker</text>
+<text x="665" y="340">Mailpit</text>
+</g>
+<g text-anchor="middle" font-size="13" fill="#4A4F5A">
+<text x="95" y="80">ผู้ซื้อ และแอดมิน</text>
+<text x="285" y="80">พอร์ต 3000</text>
+<text x="475" y="80">พอร์ต 4000</text>
+<text x="95" y="220">ที่เก็บรูป (S3)</text>
+<text x="285" y="220">ข้อมูลหลัก</text>
+<text x="475" y="220">แคช + คิว BullMQ</text>
+<text x="665" y="220">5 คิวงานเบื้องหลัง</text>
+<text x="665" y="360">อีเมลทดสอบ :8025</text>
+</g>
+<g font-size="13" fill="#4A4F5A">
+<text x="190" y="26" text-anchor="middle">เปิดเว็บ</text>
+<text x="380" y="26" text-anchor="middle">ส่งต่อ /api</text>
+<text x="103" y="140">อัปโหลดรูปตรง</text>
+<text x="362" y="126" text-anchor="middle">อ่าน / เขียน</text>
+<text x="498" y="150">แคช + ส่งงาน</text>
+<text x="570" y="170" text-anchor="middle">รับงาน</text>
+<text x="452" y="257" text-anchor="middle">อัปเดตคำสั่งซื้อ ยอดขาย คะแนน</text>
+<text x="360" y="306" text-anchor="middle">ย่อรูปเป็น webp</text>
+<text x="706" y="280">อีเมล</text>
+</g>
+</svg>
+</div>
+<aside>ผู้ใช้เปิดหน้าเว็บ Next.js ซึ่งส่งต่อคำขอ /api ไปที่ Elysia API ตัว API อ่านเขียน PostgreSQL และส่งงานที่ใช้เวลาเข้าคิวใน Redis เช่น ยืนยันการชำระเงิน worker รับงานจากคิว อัปเดตคำสั่งซื้อและยอดขาย ย่อรูปลงที่เก็บรูป และส่งอีเมล ส่วนการอัปโหลดรูป เบราว์เซอร์ส่งตรงไปที่เก็บรูปด้วยลิงก์ที่ API ออกให้</aside>
+</section>
+</div><div class="frame"><section id="buyer">
+<p class="eyebrow">ฟังก์ชัน · ผู้ซื้อ</p>
+<h2>ผู้ซื้อทำอะไรได้บ้าง</h2>
+<table class="tc">
+<tr><th>ฟังก์ชัน</th><th>ทำอะไร</th><th>หน้า</th></tr>
+<tr><td class="what">บัญชี</td><td>สมัคร ยืนยันอีเมลก่อนสั่งซื้อ ลืม / เปลี่ยนรหัสผ่าน</td><td>/register · /account/security</td></tr>
+<tr><td class="what">หน้าแรก</td><td>สินค้าขายดี 12 ชิ้น และ 8 หมวดหมู่</td><td>/</td></tr>
+<tr><td class="what">ค้นหาและกรอง</td><td>คำภาษาไทย หมวด ช่วงราคา คะแนน แบรนด์ เรียงลำดับ</td><td>/s</td></tr>
+<tr><td class="what">ดูสินค้าและรีวิว</td><td>เลือกสี / ไซซ์ ราคาและสต็อกตามตัวเลือก ให้ดาว 1–5</td><td>/dp/[slug]</td></tr>
+<tr><td class="what">ตะกร้า / ซื้อเลย</td><td>กันใส่เกินสต็อก ส่งฟรีเมื่อครบ ฿500 (ไม่ถึงคิด ฿40)</td><td>/cart</td></tr>
+<tr><td class="what">สั่งซื้อ</td><td>ที่อยู่ โค้ดส่วนลด ชำระ 4 แบบ (Demo) จองสต็อก 15 นาที</td><td>/checkout</td></tr>
+<tr><td class="what">ติดตาม / ยกเลิก / คืน</td><td>เลขพัสดุ · ยกเลิกแล้วได้เงินคืน · ขอคืนสินค้าใน 7 วัน</td><td>/orders</td></tr>
+<tr><td class="what">อื่น ๆ</td><td>รายการที่อยากได้ หน้าร้านของผู้ขาย สลับภาษา TH / EN</td><td>/lists · /store/[slug]</td></tr>
+</table>
+<aside>ฝั่งผู้ซื้อครบตั้งแต่สมัครจนถึงติดตามคำสั่งซื้อ วิธีชำระเงินมีบัตร พร้อมเพย์ โมบายแบงก์กิ้ง และเก็บเงินปลายทาง ทั้งหมดเป็น Demo บัญชีใหม่ต้องกดลิงก์ยืนยันอีเมลก่อนสั่งซื้อ คำขอคืนสินค้าไปถึงแอดมิน ถ้าอนุมัติจะคืนเงินและเลือกคืนสต็อกได้</aside>
+</section>
+</div><div class="frame"><section id="seller">
+<p class="eyebrow">ฟังก์ชัน · ผู้ขาย</p>
+<h2>Seller Center: เปิดร้าน ขาย และดูเงินของร้าน</h2>
+<table class="tc">
+<tr><th>ฟังก์ชัน</th><th>ทำอะไร</th><th>หน้า</th></tr>
+<tr><td class="what">สมัครเปิดร้าน</td><td>กรอกชื่อร้าน รอแอดมินอนุมัติ ไม่อนุมัติจะเห็นเหตุผล</td><td>/seller</td></tr>
+<tr><td class="what">ภาพรวมร้าน</td><td>จำนวนคำสั่งซื้อ ชิ้นที่ขาย และยอดขายของร้าน</td><td>/seller</td></tr>
+<tr><td class="what">สินค้าของร้าน</td><td>เพิ่ม แก้ไข ซ่อน อัปโหลดรูป แก้ได้เฉพาะของร้านตัวเอง</td><td>/seller/products</td></tr>
+<tr><td class="what">ตัวเลือกสินค้า</td><td>สี / ไซซ์ พร้อม SKU ราคา สต็อกแยกกัน SKU ห้ามซ้ำ</td><td>/seller/products/[id]</td></tr>
+<tr><td class="what">คำสั่งซื้อของร้าน</td><td>คำสั่งซื้อหลายร้านถูกแยกส่วน จัดส่งพร้อมเลขพัสดุ</td><td>/seller/orders</td></tr>
+<tr><td class="what">การเงินของร้าน</td><td>ยอดขาย ค่าธรรมเนียม 10% คืนเงิน ยอดที่ได้รับ ยอดคงเหลือ</td><td>/seller/finance</td></tr>
+</table>
+<aside>ลูกค้าคนไหนก็สมัครเปิดร้านได้ เมื่อแอดมินอนุมัติจึงเข้า Seller Center ได้ ถ้าร้านถูกระงับ สินค้าของร้านจะหายจากหน้าร้านและเข้า Seller Center ไม่ได้</aside>
+</section>
+</div><div class="frame"><section id="admin">
+<p class="eyebrow">ฟังก์ชัน · แอดมิน (1/2)</p>
+<h2>หลังร้านจัดการสินค้าและคำสั่งซื้อ</h2>
+<table class="tc">
+<tr><th>ฟังก์ชัน</th><th>ทำอะไร</th><th>หน้า</th></tr>
+<tr><td class="what">ภาพรวมร้าน</td><td>ยอดขาย ขายแล้ว (ชิ้น) คำสั่งซื้อ ลูกค้า สินค้า สถานะคิวงาน</td><td>/admin</td></tr>
+<tr><td class="what">รายการสินค้า</td><td>ค้นหา ดูราคา สต็อก ขายแล้ว สถานะ ทีละ 25 รายการ</td><td>/admin/products</td></tr>
+<tr><td class="what">เพิ่ม / แก้ไข</td><td>ชื่อ แบรนด์ หมวด ราคา สต็อก จุดเด่น รายละเอียด</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">ซ่อน / ลบ</td><td>ซ่อนด้วยสถานะ draft หรือ archived · ลบถาวรจากหน้าแก้ไข</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">อัปโหลดรูป</td><td>อัปโหลดตรงไปที่เก็บรูป worker แปลงเป็น webp</td><td>/admin/products/[id]</td></tr>
+<tr><td class="what">คำสั่งซื้อ</td><td>ที่อยู่จัดส่ง การชำระ การคืนเงิน สถานะ และคำขอคืนสินค้า</td><td>/admin/orders</td></tr>
+<tr><td class="what">เลื่อนสถานะ</td><td>รอชำระ → ชำระแล้ว → จัดส่ง → ส่งสำเร็จ</td><td>/admin/orders</td></tr>
+</table>
+<aside>ยอดขายแล้วในหน้ารายการสินค้านับจากคำสั่งซื้อจริงที่ชำระแล้ว จึงตรงกับการ์ดขายแล้วในหน้าภาพรวม ลบสินค้าแล้วประวัติคำสั่งซื้อยังอยู่</aside>
+</section>
+</div><div class="frame"><section id="admin2">
+<p class="eyebrow">ฟังก์ชัน · แอดมิน (2/2)</p>
+<h2>ดูแลร้านค้า ผู้ใช้ และการเงินของแพลตฟอร์ม</h2>
+<table class="tc">
+<tr><th>ฟังก์ชัน</th><th>ทำอะไร</th><th>หน้า</th></tr>
+<tr><td class="what">ร้านค้า</td><td>อนุมัติใบสมัคร ระงับร้าน และเปิดร้านอีกครั้ง</td><td>/admin/stores</td></tr>
+<tr><td class="what">คูปอง</td><td>โค้ดลด % หรือบาท ยอดขั้นต่ำ เพดานส่วนลด ครั้งต่อคน</td><td>/admin/coupons</td></tr>
+<tr><td class="what">คืนสินค้า</td><td>อนุมัติ (ยอดคืน เลือกคืนสต็อก) หรือปฏิเสธพร้อมเหตุผล</td><td>/admin/orders</td></tr>
+<tr><td class="what">การเงิน</td><td>บัญชีแพลตฟอร์ม ยอดคงเหลือแต่ละร้าน จ่ายเงินให้ร้าน</td><td>/admin/finance</td></tr>
+<tr><td class="what">ผู้ใช้</td><td>ค้นหา เปลี่ยนสิทธิ์ ระงับบัญชีพร้อมเหตุผล ยกเลิกการระงับ</td><td>/admin/users</td></tr>
+<tr><td class="what">บันทึกการทำงาน</td><td>ทุกการเปลี่ยนแปลงในหลังร้าน: ใคร ทำอะไร กับใคร เมื่อไร</td><td>/admin/audit</td></tr>
+</table>
+<aside>ระงับบัญชีแล้วผู้ใช้หลุดจากระบบทันทีและล็อกอินไม่ได้ แอดมินระงับตัวเองไม่ได้ ทุกคำสั่งที่เปลี่ยนข้อมูลในหลังร้านถูกบันทึกลงบันทึกการทำงานให้เอง</aside>
+</section>
+</div><div class="frame"><section id="money">
+<p class="eyebrow">บัญชีและการเงิน</p>
+<h2>ทุกบาทมีที่มาที่ไป</h2>
+<div class="cards cols-4">
+<div class="card rise"><p class="num">1</p><h3>ชำระเงิน</h3><p>ทุกคำสั่งซื้อมีบันทึกการชำระ worker ยืนยันแล้วลงบัญชียอดขาย ค่าส่ง และส่วนลด</p></div>
+<div class="card rise d1"><p class="num">2</p><h3>ค่าธรรมเนียม</h3><p>แพลตฟอร์มหัก 10% ของยอดขายแต่ละร้าน ส่วนที่เหลือเป็นยอดคงเหลือของร้าน</p></div>
+<div class="card rise d2"><p class="num">3</p><h3>คืนเงิน</h3><p>ยกเลิกหรืออนุมัติคืนสินค้า แบ่งยอดคืนตามสัดส่วนของแต่ละร้าน คืนเกินที่จ่ายไม่ได้</p></div>
+<div class="card rise d3"><p class="num">4</p><h3>จ่ายเงินร้าน</h3><p>แอดมินจ่ายเงินให้ร้านจากยอดคงเหลือ จ่ายเกินยอดไม่ได้</p></div>
+</div>
+<p class="note">ตรวจแล้วบัญชีลงตัว: ยอดชำระ − ยอดคืน = ยอดในบัญชี ทั้งรายคำสั่งซื้อและทั้งระบบ</p>
+<aside>ตัวอย่างจริงจากเครื่อง ร้านตัวอย่างขายได้ 580 บาท หักค่าธรรมเนียม 58 บาท ยอดคงเหลือ 522 บาท บัญชีเดิมก่อนเฟส 3 เติมย้อนหลังได้ด้วยคำสั่ง backfill-ledger</aside>
+</section>
+</div><div class="frame"><section id="worker">
+<p class="eyebrow">ฟังก์ชัน · ระบบทำเอง</p>
+<h2>worker 5 คิว ทำงานเบื้องหลังให้เอง</h2>
+<table class="tc queues">
+<tr><th>คิว</th><th>งาน</th></tr>
+<tr><td class="k">orders</td><td>ยืนยันการชำระใน 3 วินาที ลงบัญชีและนับยอดขาย · จัดส่ง 30 วินาที · ส่งสำเร็จ 60 วินาที · คืนเงิน</td></tr>
+<tr><td class="k">emails</td><td>ต้อนรับ ยืนยันอีเมล ตั้งรหัสใหม่ คำสั่งซื้อ ชำระแล้ว จัดส่ง ยกเลิก คืนเงิน ปฏิเสธการคืน</td></tr>
+<tr><td class="k">images</td><td>ย่อรูปที่อัปโหลด แปลงเป็น webp แล้วตั้งเป็นรูปหลักของสินค้า</td></tr>
+<tr><td class="k">reviews</td><td>คำนวณคะแนนเฉลี่ยและจำนวนรีวิวใหม่ทุกครั้งที่มีรีวิว</td></tr>
+<tr><td class="k">maintenance</td><td>ทุกนาที ยกเลิกคำสั่งซื้อที่ไม่ชำระใน 15 นาที คืนสต็อกและคูปอง</td></tr>
+</table>
+<p class="note">ดูจำนวนงานที่รอ ทำอยู่ สำเร็จ และล้มเหลวของแต่ละคิวได้ที่หน้าภาพรวมหลังร้าน</p>
+<aside>งานพวกนี้ไม่ทำในคำขอของผู้ใช้ จึงไม่ทำให้หน้าเว็บช้า</aside>
+</section>
+</div><div class="frame"><section id="tc-a">
+<p class="eyebrow">TEST CASE · บัญชีและหน้าร้าน (1/8)</p>
+<h2>TC-01 ถึง TC-07</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-01</td><td class="what">สมัครสมาชิก</td><td>/register กรอกอีเมลใหม่ รหัส 8 ตัวขึ้นไป</td><td class="exp">เข้าระบบเอง ได้อีเมลต้อนรับและอีเมลยืนยัน</td></tr>
+<tr><td class="id">TC-02</td><td class="what">อีเมลซ้ำ</td><td>สมัครด้วยอีเมลที่มีอยู่แล้ว</td><td class="exp">ขึ้นข้อผิดพลาด ไม่สร้างบัญชีใหม่</td></tr>
+<tr><td class="id">TC-03</td><td class="what">รหัสผ่านผิด</td><td>/signin ใส่รหัสผ่านผิด</td><td class="exp">ขึ้นข้อผิดพลาด ยังไม่เข้าระบบ</td></tr>
+<tr><td class="id">TC-04</td><td class="what">ออกจากระบบ</td><td>เมนูบัญชี → ออกจากระบบ</td><td class="exp">เปิด /cart แล้วถูกพาไปหน้าล็อกอิน</td></tr>
+<tr><td class="id">TC-05</td><td class="what">หน้าแรก</td><td>เปิด /</td><td class="exp">8 หมวด สินค้าขายดี 12 ชิ้น ไม่มีดีลหรือแบนเนอร์</td></tr>
+<tr><td class="id">TC-06</td><td class="what">ค้นหาภาษาไทย</td><td>ค้นคำว่า “หูฟัง”</td><td class="exp">เจออย่างน้อย 2 ชิ้นที่ชื่อมีคำนี้</td></tr>
+<tr><td class="id">TC-07</td><td class="what">กรองและเรียง</td><td>เลือกหมวด ช่วงราคา แบรนด์ เรียงราคาต่ำ → สูง</td><td class="exp">ทุกชิ้นตรงเงื่อนไข ราคาเรียงจากน้อยไปมาก</td></tr>
+</table>
+<aside>ทดสอบด้วยบัญชีลูกค้าใหม่ อีเมลทดสอบดูได้ที่ Mailpit localhost:8025</aside>
+</section>
+</div><div class="frame"><section id="tc-b">
+<p class="eyebrow">TEST CASE · หน้าสินค้าและตะกร้า (2/8)</p>
+<h2>TC-08 ถึง TC-14</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-08</td><td class="what">หน้าสินค้า</td><td>กดสินค้าชิ้นใดก็ได้</td><td class="exp">รูป 4 ภาพ ราคา สต็อก รีวิว วันจัดส่งอีก 3 วัน</td></tr>
+<tr><td class="id">TC-09</td><td class="what">สินค้าไม่มีอยู่</td><td>เปิด /dp/nope-404</td><td class="exp">ขึ้นหน้าไม่พบสินค้า (404)</td></tr>
+<tr><td class="id">TC-10</td><td class="what">เพิ่มลงตะกร้า</td><td>กดเพิ่มลงในตะกร้า 2 ครั้ง</td><td class="exp">ขึ้นข้อความเพิ่มแล้ว ไอคอนตะกร้าเป็น 2</td></tr>
+<tr><td class="id">TC-11</td><td class="what">แก้จำนวนและลบ</td><td>ใน /cart เปลี่ยนจำนวนแล้วกดลบ</td><td class="exp">ยอดรวมคำนวณใหม่ ลบแล้วรายการหายไป</td></tr>
+<tr><td class="id">TC-12</td><td class="what">ค่าจัดส่ง</td><td>ยอดต่ำกว่า ฿500 แล้วเพิ่มจนเกิน</td><td class="exp">ต่ำกว่า ฿500 คิด ฿40 · ตั้งแต่ ฿500 ส่งฟรี</td></tr>
+<tr><td class="id">TC-13</td><td class="what">สินค้าหมด</td><td>เปิดสินค้าที่สต็อกเป็น 0</td><td class="exp">ซื้อหรือเพิ่มลงตะกร้าไม่ได้</td></tr>
+<tr><td class="id">TC-14</td><td class="what">รายการที่อยากได้</td><td>กดหัวใจ แล้วเปิดหน้าบัญชี</td><td class="exp">สินค้าอยู่ในรายการที่อยากได้</td></tr>
+</table>
+<aside>ค่าส่ง ฿40 คิดเมื่อยอดสินค้าต่ำกว่า ฿500 ตั้งแต่ ฿500 ขึ้นไปส่งฟรี</aside>
+</section>
+</div><div class="frame"><section id="tc-c">
+<p class="eyebrow">TEST CASE · สั่งซื้อ (3/8)</p>
+<h2>TC-15 ถึง TC-20</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-15</td><td class="what">ซื้อเลย</td><td>ในหน้าสินค้ากดซื้อเลย</td><td class="exp">ไปหน้าชำระเงินพร้อมสินค้านั้นทันที</td></tr>
+<tr><td class="id">TC-16</td><td class="what">เพิ่มที่อยู่</td><td>ในหน้าชำระเงินกรอกที่อยู่ใหม่</td><td class="exp">ที่อยู่ถูกเลือก ที่อยู่แรกเป็นค่าเริ่มต้น</td></tr>
+<tr><td class="id">TC-17</td><td class="what">วิธีชำระเงิน</td><td>เลือกเก็บเงินปลายทาง แล้วสั่งซื้อ</td><td class="exp">หน้าคำสั่งซื้อขึ้น “เก็บเงินปลายทาง”</td></tr>
+<tr><td class="id">TC-18</td><td class="what">ตัดสต็อก</td><td>จดสต็อกไว้ สั่ง 2 ชิ้น</td><td class="exp">สต็อกลดลง 2 ตะกร้าว่าง</td></tr>
+<tr><td class="id">TC-19</td><td class="what">ชำระเงินอัตโนมัติ</td><td>รอหน้าคำสั่งซื้อ 3–5 วินาที</td><td class="exp">ขึ้น “ยืนยันการชำระแล้ว” ได้อีเมลยืนยัน</td></tr>
+<tr><td class="id">TC-20</td><td class="what">ยกเลิกคำสั่งซื้อ</td><td>กดยกเลิกในคำสั่งซื้อที่ยังไม่จัดส่ง</td><td class="exp">สถานะยกเลิก สต็อกคืน มีอีเมลแจ้ง</td></tr>
+</table>
+<aside>ทุกวิธีชำระเงินเป็น Demo ระบบยืนยันการชำระให้เองภายในไม่กี่วินาที</aside>
+</section>
+</div><div class="frame"><section id="tc-d">
+<p class="eyebrow">TEST CASE · รีวิวและหลังร้าน (4/8)</p>
+<h2>TC-21 ถึง TC-27</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-21</td><td class="what">เขียนรีวิว</td><td>ให้ 5 ดาวพร้อมข้อความ</td><td class="exp">รีวิวขึ้น คะแนนเฉลี่ยและจำนวนอัปเดต</td></tr>
+<tr><td class="id">TC-22</td><td class="what">รีวิวซ้ำ</td><td>รีวิวสินค้าเดิมอีกครั้ง</td><td class="exp">แก้รีวิวเดิม ไม่เพิ่มเป็นรีวิวที่สอง</td></tr>
+<tr><td class="id">TC-23</td><td class="what">กันลูกค้าเข้าหลังร้าน</td><td>ล็อกอินบัญชีลูกค้า เปิด /admin</td><td class="exp">เข้าไม่ได้</td></tr>
+<tr><td class="id">TC-24</td><td class="what">ภาพรวม</td><td>ล็อกอินแอดมิน เปิด /admin</td><td class="exp">ยอดขาย ขายแล้ว คำสั่งซื้อ ลูกค้า สินค้า คิว</td></tr>
+<tr><td class="id">TC-25</td><td class="what">ยอดขายแล้วตรงกัน</td><td>รวมคอลัมน์ขายแล้วใน /admin/products</td><td class="exp">เท่ากับการ์ดขายแล้วในหน้าภาพรวม</td></tr>
+<tr><td class="id">TC-26</td><td class="what">เพิ่มสินค้า</td><td>+ เพิ่มสินค้า กรอกครบแล้วกดสร้าง</td><td class="exp">ไปหน้าแก้ไข สินค้าขึ้นในรายการ</td></tr>
+<tr><td class="id">TC-27</td><td class="what">อัปโหลดรูป</td><td>ในหน้าแก้ไขเลือกรูป jpg หรือ png</td><td class="exp">กำลังประมวลผล แล้วพร้อมใช้เป็น webp</td></tr>
+</table>
+<aside>ตั้งแต่ TC-23 ใช้บัญชีแอดมินทดสอบจากไฟล์ seed ยกเว้น TC-23 ที่ใช้บัญชีลูกค้า</aside>
+</section>
+</div><div class="frame"><section id="tc-e">
+<p class="eyebrow">TEST CASE · หลังร้าน ระบบ และคืนสินค้า (5/8)</p>
+<h2>TC-28 ถึง TC-35</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-28</td><td class="what">แก้ไขสินค้า</td><td>เปลี่ยนราคาแล้วกดบันทึก</td><td class="exp">ราคาใหม่ขึ้นทั้งหลังร้านและหน้าร้าน</td></tr>
+<tr><td class="id">TC-29</td><td class="what">ซ่อนสินค้า</td><td>ตั้งสถานะเป็น draft แล้วบันทึก</td><td class="exp">ไม่ขึ้นในหน้าร้านและผลค้นหา</td></tr>
+<tr><td class="id">TC-30</td><td class="what">ลบสินค้า</td><td>หน้าแก้ไข กดลบสินค้า แล้วตกลง</td><td class="exp">กลับหน้ารายการ จำนวนลด 1</td></tr>
+<tr><td class="id">TC-31</td><td class="what">ดูคำสั่งซื้อ</td><td>เปิด /admin/orders</td><td class="exp">เห็นที่อยู่จัดส่งและวิธีชำระเงิน</td></tr>
+<tr><td class="id">TC-32</td><td class="what">เลื่อนสถานะ</td><td>กดเลื่อนในคำสั่งซื้อที่ชำระแล้ว</td><td class="exp">เป็นจัดส่ง ลูกค้าได้อีเมลแจ้ง</td></tr>
+<tr><td class="id">TC-33</td><td class="what">ยกเลิกค้างจ่าย</td><td>ปล่อยคำสั่งซื้อรอชำระเกิน 15 นาที</td><td class="exp">ถูกยกเลิกเอง คืนสต็อกและคูปอง</td></tr>
+<tr><td class="id">TC-34</td><td class="what">เว็บส่งต่อ API</td><td>เปิด localhost:3000/api/health</td><td class="exp">API ตอบกลับสถานะ 200</td></tr>
+<tr><td class="id">TC-35</td><td class="what">คืนสินค้า</td><td>คำสั่งซื้อที่ส่งสำเร็จ กดคืนสินค้า ใส่เหตุผล</td><td class="exp">ขึ้นคำขอคืนสินค้า หลังร้านเห็น “ขอคืนสินค้า”</td></tr>
+</table>
+<aside>TC-33 ต้องหยุด worker ตอนสั่งซื้อ เพื่อให้คำสั่งซื้อค้างอยู่ที่รอชำระ แล้วเปิด worker ใหม่หลังผ่านไป 15 นาที</aside>
+</section>
+</div><div class="frame"><section id="tc-f">
+<p class="eyebrow">TEST CASE · ผู้ขายและตัวเลือกสินค้า (6/8)</p>
+<h2>TC-36 ถึง TC-43</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-36</td><td class="what">สมัครเปิดร้าน</td><td>ลูกค้าเปิด /seller กรอกชื่อร้านแล้วส่ง</td><td class="exp">สถานะรออนุมัติ ยังจัดการสินค้าไม่ได้</td></tr>
+<tr><td class="id">TC-37</td><td class="what">อนุมัติร้าน</td><td>แอดมินกดอนุมัติใน /admin/stores</td><td class="exp">เข้า Seller Center ได้ หน้าร้านเปิดได้</td></tr>
+<tr><td class="id">TC-38</td><td class="what">เพิ่มสินค้าของร้าน</td><td>/seller/products/new กรอกครบแล้วสร้าง</td><td class="exp">ขึ้นหน้าร้านพร้อมชื่อร้าน</td></tr>
+<tr><td class="id">TC-39</td><td class="what">แยกคำสั่งซื้อ</td><td>สั่งสินค้า 2 ร้านในคำสั่งซื้อเดียว</td><td class="exp">แต่ละร้านเห็นเฉพาะของตัวเอง</td></tr>
+<tr><td class="id">TC-40</td><td class="what">จัดส่งพร้อมเลขพัสดุ</td><td>ใส่เลขพัสดุใน /seller/orders แล้วจัดส่ง</td><td class="exp">ลูกค้าเห็นเลขพัสดุ</td></tr>
+<tr><td class="id">TC-41</td><td class="what">ระงับร้าน</td><td>แอดมินระงับร้านใน /admin/stores</td><td class="exp">สินค้าหายจากหน้าร้าน เข้า Seller Center ไม่ได้</td></tr>
+<tr><td class="id">TC-42</td><td class="what">เพิ่มตัวเลือก</td><td>เพิ่มสี / ไซซ์ พร้อม SKU แล้วลอง SKU ซ้ำ</td><td class="exp">ราคาและสต็อกตามตัวเลือก SKU ซ้ำถูกปฏิเสธ</td></tr>
+<tr><td class="id">TC-43</td><td class="what">เลือกตัวเลือก</td><td>เสื้อยืดตัวอย่าง เลือกดำ ไซซ์ M แล้วใส่ตะกร้า</td><td class="exp">เห็น SKU ตะกร้าแสดง “ดำ · M”</td></tr>
+</table>
+<aside>หมวดผู้ขายใช้ลูกค้าที่สมัครเปิดร้านเอง หรือร้านตัวอย่างจาก scripts/demo-seller.ts</aside>
+</section>
+</div><div class="frame"><section id="tc-g">
+<p class="eyebrow">TEST CASE · คูปอง สต็อก และบัญชี (7/8)</p>
+<h2>TC-44 ถึง TC-51</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-44</td><td class="what">สร้างคูปอง</td><td>แอดมินสร้างโค้ดลด 10% ใน /admin/coupons</td><td class="exp">โค้ดขึ้นในรายการ</td></tr>
+<tr><td class="id">TC-45</td><td class="what">ใช้โค้ดส่วนลด</td><td>ใส่ WELCOME10 และโค้ดที่ไม่มีอยู่</td><td class="exp">ขึ้นบรรทัดส่วนลด โค้ดผิดขึ้นข้อผิดพลาด</td></tr>
+<tr><td class="id">TC-46</td><td class="what">ใช้โค้ดซ้ำ</td><td>ใช้โค้ดเดิมกับคำสั่งซื้อที่สอง</td><td class="exp">ถูกปฏิเสธ หนึ่งคนใช้ได้ครั้งเดียว</td></tr>
+<tr><td class="id">TC-47</td><td class="what">จองสต็อก</td><td>หยุด worker แล้วสั่งซื้อ ดูสต็อก</td><td class="exp">สต็อกย้ายไปยอดจอง ชำระแล้วจึงตัดจริง</td></tr>
+<tr><td class="id">TC-48</td><td class="what">ยืนยันอีเมล</td><td>สมัครใหม่ ลองสั่งซื้อ แล้วกดลิงก์ใน Mailpit</td><td class="exp">ก่อนยืนยันสั่งไม่ได้ หลังยืนยันสั่งได้</td></tr>
+<tr><td class="id">TC-49</td><td class="what">ลืมรหัสผ่าน</td><td>/forgot-password เปิดลิงก์ ตั้งรหัสใหม่</td><td class="exp">รหัสเก่าและลิงก์เดิมใช้ไม่ได้</td></tr>
+<tr><td class="id">TC-50</td><td class="what">เปลี่ยนรหัสผ่าน</td><td>/account/security ใส่รหัสเดิมและใหม่</td><td class="exp">ล็อกอินครั้งต่อไปใช้รหัสใหม่</td></tr>
+<tr><td class="id">TC-51</td><td class="what">อนุมัติคืนสินค้า</td><td>แอดมินใส่ยอดคืน เลือกคืนสต็อก แล้วอนุมัติ</td><td class="exp">ขึ้น “คืนเงินแล้ว” ได้อีเมล สต็อกเพิ่ม</td></tr>
+</table>
+<aside>บัญชีลูกค้าใหม่ต้องยืนยันอีเมลก่อน จึงจะทดสอบการสั่งซื้อในหมวดอื่นได้</aside>
+</section>
+</div><div class="frame"><section id="tc-h">
+<p class="eyebrow">TEST CASE · การเงิน หลังร้าน และภาษา (8/8)</p>
+<h2>TC-52 ถึง TC-58</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-52</td><td class="what">คืนเกินยอด</td><td>อนุมัติคืนด้วยยอดมากกว่าที่จ่าย</td><td class="exp">ถูกปฏิเสธ ไม่มีการคืนเงิน</td></tr>
+<tr><td class="id">TC-53</td><td class="what">ปฏิเสธคืนสินค้า</td><td>แอดมินปฏิเสธพร้อมเหตุผล</td><td class="exp">ลูกค้าเห็นสถานะและได้อีเมล</td></tr>
+<tr><td class="id">TC-54</td><td class="what">การเงินของร้าน</td><td>ผู้ขายเปิด /seller/finance</td><td class="exp">ยอดขาย − ค่าธรรมเนียม 10% = ยอดคงเหลือ</td></tr>
+<tr><td class="id">TC-55</td><td class="what">จ่ายเงินร้าน</td><td>/admin/finance จ่าย ฿100 แล้วลองจ่ายเกิน</td><td class="exp">ยอดคงเหลือลด ฿100 จ่ายเกินถูกปฏิเสธ</td></tr>
+<tr><td class="id">TC-56</td><td class="what">ระงับผู้ใช้</td><td>/admin/users ระงับพร้อมเหตุผล แล้วยกเลิก</td><td class="exp">หลุดจากระบบ ล็อกอินไม่ได้จนยกเลิก</td></tr>
+<tr><td class="id">TC-57</td><td class="what">บันทึกการทำงาน</td><td>หลัง TC-56 เปิด /admin/audit</td><td class="exp">เห็นผู้ทำ อีเมลเป้าหมาย และเหตุผล</td></tr>
+<tr><td class="id">TC-58</td><td class="what">สลับภาษา</td><td>กด EN เปลี่ยนหน้า แล้วกด TH</td><td class="exp">เป็นอังกฤษทุกหน้า กด TH กลับเป็นไทย</td></tr>
+</table>
+<aside>TC-55 ใช้ร้านที่มียอดคงเหลือมากกว่า 100 บาท เช่นร้านตัวอย่างหลังทดสอบซื้อแล้ว</aside>
+</section>
+</div><div class="frame"><section id="e2e">
+<p class="eyebrow">ทดสอบอัตโนมัติ</p>
+<h2>คำสั่งเดียว ทดสอบทั้งระบบ</h2>
+<div class="tests">
+<div class="rise">
+<p class="bignum">99</p>
+<h3>ข้อ ผ่านทั้งหมด</h3>
+<p>bun run test:e2e ยิงคำขอจริงผ่าน API, worker, ฐานข้อมูล ที่เก็บรูป และ Mailpit</p>
+</div>
+<div class="cards">
+<div class="card rise d1"><h3>หน้าร้านและตะกร้า · 26</h3><p>Catalog 10 · Cart 6 · Checkout 8 · Worker 2</p></div>
+<div class="card rise d1"><h3>บัญชี · 11</h3><p>Auth 8 รวมยืนยันอีเมล · Password reset 3</p></div>
+<div class="card rise d2"><h3>Seller · 13</h3><p>สมัคร อนุมัติ สินค้าร้าน แยกคำสั่งซื้อ เลขพัสดุ ระงับร้าน</p></div>
+<div class="card rise d2"><h3>ตัวเลือก คูปอง สต็อก · 13</h3><p>SKU ซ้ำ คูปองครั้งเดียว จองสต็อก สั่งซ้ำได้คำสั่งเดิม</p></div>
+<div class="card rise d3"><h3>เงิน · 9</h3><p>คืนเงิน คืนสินค้า บัญชีลงตัว จ่ายเงินร้าน</p></div>
+<div class="card rise d3"><h3>หลังร้าน · 24 / อื่น · 3</h3><p>Admin 16 · ผู้ใช้และบันทึก 8 · Reviews 2 · Web 1</p></div>
+</div>
+</div>
+<aside>ชุดทดสอบสร้างลูกค้าใหม่ทุกรอบ จึงมีบัญชีที่ลงท้าย @example.com เพิ่มขึ้นในระบบ ส่วนสินค้าที่สร้างตอนทดสอบจะถูกลบทิ้งท้ายรอบ</aside>
+</section>
+</div><div class="frame"><section id="browser">
+<p class="eyebrow">ทดสอบในเบราว์เซอร์</p>
+<h2>Playwright กดหน้าเว็บจริงแทนคน</h2>
+<div class="tests">
+<div class="rise">
+<p class="bignum">6</p>
+<h3>ข้อ ผ่านทั้งหมด</h3>
+<p>bun run test:browser เปิด Chromium กดตามที่ผู้ใช้กด และอ่านอีเมลจาก Mailpit</p>
+</div>
+<div class="cards">
+<div class="card rise d1"><h3>หน้าร้าน · 3</h3><p>ค้นหาแล้วถูกพาไปล็อกอิน · สลับ TH / EN · เลือกดำ M ใส่ตะกร้า</p></div>
+<div class="card rise d2"><h3>ซื้อครบวงจร · 1</h3><p>สมัคร ยืนยันอีเมล ใช้คูปอง ชำระ ยกเลิก ได้เงินคืน</p></div>
+<div class="card rise d3"><h3>หลังร้าน · 2</h3><p>ระงับและคืนบัญชี บันทึกการทำงาน หน้าการเงิน</p></div>
+</div>
+</div>
+<aside>ต้องเปิด API, worker, เว็บ และ Mailpit ไว้ และมีร้านตัวอย่างจาก scripts/demo-seller.ts ทุกเทสต์ตั้งภาษาไทยไว้ก่อนเพื่อให้ข้อความที่ค้นหาตรงกัน</aside>
+</section>
+</div><div class="frame"><section id="run" class="dark">
+<p class="eyebrow">เปิดใช้งาน</p>
+<h2>รันบนเครื่องได้ในไม่กี่คำสั่ง</h2>
+<p class="cmd">bun run infra:up · bun run db:migrate · bun run db:seed</p>
+<table class="links">
+<tr><th>เปิดดู</th><th>ลิงก์</th></tr>
+<tr><td class="k">หน้าร้าน</td><td>http://localhost:3000</td></tr>
+<tr><td class="k">Seller Center</td><td>http://localhost:3000/seller</td></tr>
+<tr><td class="k">หลังร้าน</td><td>http://localhost:3000/admin</td></tr>
+<tr><td class="k">API + เอกสาร API</td><td>http://localhost:4000</td></tr>
+<tr><td class="k">กล่องอีเมลทดสอบ</td><td>http://localhost:8025</td></tr>
+</table>
+<aside>คำสั่งแรกเปิด Postgres, Redis, RustFS และ Mailpit ใน Docker ต่อด้วยสร้างตารางและใส่ข้อมูลตัวอย่าง จากนั้นเปิด API, worker และเว็บ บัญชีแอดมินทดสอบอยู่ในไฟล์ packages/db/src/seed.ts</aside>
+</section>
+</div>
+</div>
+<script>
+const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const s=f.querySelector('section');if(s)s.style.transform=`scale(${f.clientWidth/1920})`});
+addEventListener('resize',fit);fit();
+</script></body></html>

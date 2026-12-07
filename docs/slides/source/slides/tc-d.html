@@ -1,0 +1,15 @@
+<section id="tc-d">
+<p class="eyebrow">TEST CASE · รีวิวและหลังร้าน (4/8)</p>
+<h2>TC-21 ถึง TC-27</h2>
+<table class="tc">
+<tr><th>ID</th><th>สิ่งที่ทดสอบ</th><th>ขั้นตอน</th><th>ผลที่คาดหวัง</th></tr>
+<tr><td class="id">TC-21</td><td class="what">เขียนรีวิว</td><td>ให้ 5 ดาวพร้อมข้อความ</td><td class="exp">รีวิวขึ้น คะแนนเฉลี่ยและจำนวนอัปเดต</td></tr>
+<tr><td class="id">TC-22</td><td class="what">รีวิวซ้ำ</td><td>รีวิวสินค้าเดิมอีกครั้ง</td><td class="exp">แก้รีวิวเดิม ไม่เพิ่มเป็นรีวิวที่สอง</td></tr>
+<tr><td class="id">TC-23</td><td class="what">กันลูกค้าเข้าหลังร้าน</td><td>ล็อกอินบัญชีลูกค้า เปิด /admin</td><td class="exp">เข้าไม่ได้</td></tr>
+<tr><td class="id">TC-24</td><td class="what">ภาพรวม</td><td>ล็อกอินแอดมิน เปิด /admin</td><td class="exp">ยอดขาย ขายแล้ว คำสั่งซื้อ ลูกค้า สินค้า คิว</td></tr>
+<tr><td class="id">TC-25</td><td class="what">ยอดขายแล้วตรงกัน</td><td>รวมคอลัมน์ขายแล้วใน /admin/products</td><td class="exp">เท่ากับการ์ดขายแล้วในหน้าภาพรวม</td></tr>
+<tr><td class="id">TC-26</td><td class="what">เพิ่มสินค้า</td><td>+ เพิ่มสินค้า กรอกครบแล้วกดสร้าง</td><td class="exp">ไปหน้าแก้ไข สินค้าขึ้นในรายการ</td></tr>
+<tr><td class="id">TC-27</td><td class="what">อัปโหลดรูป</td><td>ในหน้าแก้ไขเลือกรูป jpg หรือ png</td><td class="exp">กำลังประมวลผล แล้วพร้อมใช้เป็น webp</td></tr>
+</table>
+<aside>ตั้งแต่ TC-23 ใช้บัญชีแอดมินทดสอบจากไฟล์ seed ยกเว้น TC-23 ที่ใช้บัญชีลูกค้า</aside>
+</section>
